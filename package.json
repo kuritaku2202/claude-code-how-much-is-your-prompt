@@ -1,0 +1,77 @@
+{
+  "name": "claude-code-how-much-is-your-prompt",
+  "displayName": "Claude Code: How Much Is Your Prompt?",
+  "description": "How much is your prompt? Claude Code のトークン使用量と料金(円換算)をステータスバーにリアルタイム表示",
+  "version": "0.1.0",
+  "publisher": "kuritaku",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kuritaku2202/claude-code-how-much-is-your-prompt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kuritaku2202/claude-code-how-much-is-your-prompt/issues"
+  },
+  "homepage": "https://github.com/kuritaku2202/claude-code-how-much-is-your-prompt#readme",
+  "keywords": [
+    "claude",
+    "claude code",
+    "token",
+    "cost",
+    "usage",
+    "anthropic"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenPriceChecker.menu",
+        "title": "Claude Code How Much: メニューを開く"
+      },
+      {
+        "command": "tokenPriceChecker.openReport",
+        "title": "Claude Code How Much: 使用量レポートを開く"
+      },
+      {
+        "command": "tokenPriceChecker.refresh",
+        "title": "Claude Code How Much: 再スキャン"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Token Price Checker",
+      "properties": {
+        "tokenPriceChecker.usdJpyRate": {
+          "type": "number",
+          "default": 155,
+          "description": "円換算レート(1ドル=何円)。手動で更新してください。"
+        },
+        "tokenPriceChecker.claudeDir": {
+          "type": "string",
+          "default": "",
+          "description": "Claude Code のデータディレクトリ。空の場合は ~/.claude を使用。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "npm run build -- --watch",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.4.0"
+  }
+}
